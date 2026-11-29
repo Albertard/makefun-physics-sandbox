@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tumbleworks — a physics sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f4f1de; }
+  body { display: flex; flex-direction: column; }
+  #toolbar { display: flex; align-items: center; gap: 3px; padding: 6px 8px;
+    background: #171c28; border-bottom: 2px solid #2a3040; flex-wrap: wrap; }
+  #toolbar .logo { font-weight: 900; font-size: 16px; color: #ffd166; letter-spacing: 1px;
+    margin-right: 4px; white-space: nowrap; }
+  #toolbar .logo span { color: #7ec850; font-size: 12px; font-weight: 700; letter-spacing: 0; }
+  #toolbar button { background: #252b38; color: #eef1f5; border: 2px solid #3d5a80;
+    border-radius: 8px; padding: 5px 7px; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; }
+  #toolbar button:hover { background: #2f3749; }
+  #toolbar button.active { background: #ffd166; color: #171c28; border-color: #ffd166; }
+  #toolbar button.action { border-color: #7ec850; }
+  #toolbar button.danger { border-color: #ef476f; }
+  #toolbar .sep { width: 2px; height: 28px; background: #2a3040; }
+  #toolbar .stats { margin-left: auto; display: flex; gap: 6px; font-size: 12px;
+    color: #a8b2c1; white-space: nowrap; }
+  #toolbar .stats b { color: #f4f1de; }
+  #toolbar .stats .goal { color: #7ec850; font-weight: 700; }
+  #stage { flex: 1; display: flex; align-items: center; justify-content: center;
+    min-height: 0; background: #11141b; }
+  #game { display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header id="toolbar">
+  <div class="logo">TUMBLEWORKS <span>physics sandbox</span></div>
+  <button data-tool="ball" class="active" aria-pressed="true" title="Bouncy ball (1)">● Ball</button>
+  <button data-tool="box" aria-pressed="false" title="Wooden crate (2)">■ Box</button>
+  <button data-tool="plank" aria-pressed="false" title="Long beam (3)">▬ Plank</button>
+  <button data-tool="wheel" aria-pressed="false" title="Big rolling wheel (4)">◉ Wheel</button>
+  <button data-tool="bomb" aria-pressed="false" title="Boom! (5)">💣 Bomb</button>
+  <button data-tool="weld" aria-pressed="false" title="Bolt two parts together (6)">🔩 Weld</button>
+  <button data-tool="wind" aria-pressed="false" title="Blow a gust — drag, or hold W (7)">≫ Wind</button>
+  <div class="sep"></div>
+  <button id="btn-flip" class="action" title="Flip gravity (G)">⇅ Gravity</button>
+  <button id="btn-pause" class="action" title="Pause (Space / P)">⏸ Pause</button>
+  <button id="btn-clear" class="danger" title="Clear the room and rebuild (C)">✕ Clear</button>
+  <div class="stats">
+    <span class="goal">Tower ★ <b id="stat-tower">0/0</b></span>
+    <span>Parts <b id="stat-parts">0</b></span>
+    <span>Score <b id="stat-score">0</b></span>
+    <span>FPS <b id="stat-fps">60</b></span>
+    <span>Gravity <b id="stat-gravity">DOWN</b></span>
+  </div>
+</header>
+<div id="stage">
+  <canvas id="game" aria-label="Tumbleworks: a physics sandbox. Spawn balls, boxes, planks, wheels and bombs, drag parts around, and topple the tower."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
